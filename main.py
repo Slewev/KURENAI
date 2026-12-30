@@ -23,26 +23,24 @@ class KurenaiBot(commands.Bot):
             "commands.verifier",
             "commands.unlink",
             "commands.myself",
-            "commands.config_absence"
+            "commands.config_absence",
+            "commands.absences"
         ]
 
         for extension in extensions:
             try:
                 await self.load_extension(extension)
                 print(f"[OK] {extension}")
-
             except Exception as error:
                 print(f"[ERREUR] {extension} : {error}")
 
         try:
             synced = await self.tree.sync()
             print(f"{len(synced)} commandes synchronisées.")
-
         except Exception as error:
             print(f"Erreur de synchronisation : {error}")
 
     async def on_ready(self):
-
         print("--------------------------------")
         print(f"KURENAI est connecté : {self.user}")
         print("--------------------------------")
@@ -56,7 +54,6 @@ class KurenaiBot(commands.Bot):
             config = get_absence_config(message.guild.id)
 
             if config and config["salon_absence"]:
-
                 salon_id = int(config["salon_absence"])
 
                 if message.channel.id == salon_id:
@@ -72,7 +69,7 @@ class KurenaiBot(commands.Bot):
                         embed = discord.Embed(
                             title="Nouvelle demande d'absence",
                             description=formulaire,
-                            color=discord.Color.from_rgb(139, 0, 0)
+                            color=0x4B0000
                         )
 
                         embed.add_field(
@@ -84,8 +81,7 @@ class KurenaiBot(commands.Bot):
                         role_id = config["role_gerant"]
 
                         mention = (
-                            f"<@&{role_id}>"
-                            if role_id else None
+                            f"<@&{role_id}>" if role_id else None
                         )
 
                         await message.channel.send(
@@ -122,11 +118,7 @@ bot = KurenaiBot(
     intents=intents
 )
 
-
 if not TOKEN:
-    raise RuntimeError(
-        "Token Discord absent du fichier .env"
-    )
-
+    raise RuntimeError("Token Discord absent du fichier .env")
 
 bot.run(TOKEN)
