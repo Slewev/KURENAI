@@ -1,22 +1,25 @@
-import os
-from dotenv import load_dotenv
 
-load_dotenv()
+# =====================================
+# KURENAI - CONFIGURATION GÉNÉRALE
+# =====================================
 
-# Configuration Discord
-DISCORD_TOKEN = os.getenv("DISCORD_TOKEN")
-
-# Identité du bot
 BOT_NAME = "KURENAI"
 
-# Configuration Roblox
-ROBLOX_GROUP_ID = 735202550
-ROBLOX_GROUP_URL = "https://www.roblox.com/fr/communities/735202550/Findora-FR#!/about"
+# Bannière officielle KURENAI
+BANNER_URL = (
+    "https://raw.githubusercontent.com/"
+    "Slewev/KURENAI/main/assets/kurenai_banner.png"
+)
 
-# Couleurs des embeds
+# Couleurs officielles
 COLOR_RED = 0x8B0000
 COLOR_DARK_RED = 0x4B0000
-COLOR_BLACK = 0x121212
+COLOR_LIGHT_RED = 0xB22222
 
-# Préfixe des commandes classiques
-PREFIX = "+" 
+# Groupe Roblox
+ROBLOX_GROUP_ID = 735202550
+
+ROBLOX_GROUP_URL = (
+    "https://www.roblox.com/fr/communities/"
+    "735202550/Findora-FR#!/about"
+)
